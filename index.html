@@ -64,11 +64,21 @@ p+p{margin-top:12px}
 .arrow.prev{left:10px}.arrow.next{right:10px}
 
 /* ---------- Content blocks ---------- */
-.tiles{display:grid;gap:14px;grid-template-columns:1fr}
-@media(min-width:640px){.tiles{grid-template-columns:repeat(3,1fr)}}
-.tile{display:block;text-decoration:none;background:var(--night);color:#fff;padding:26px 20px;border-radius:6px;border-left:6px solid var(--brass)}
-.tile h3{font-size:1.9rem}
-.tile span{color:#cfc9d1;font-size:.95rem}
+.cats{display:grid;gap:12px}
+.cat{background:#f6f6f6;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.cat summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:var(--night);color:#fff;padding:22px 20px;border-left:6px solid var(--brass)}
+.cat summary::-webkit-details-marker{display:none}
+.cat summary h3{font-size:1.9rem}
+.cat summary span{color:#cfc9d1;font-size:.95rem}
+.cat summary::after{content:"+";font-family:var(--head);font-size:2.2rem;color:var(--brass);line-height:1}
+.cat[open] summary::after{content:"\2013"}
+.cat-body{display:grid}
+.cat-img{min-height:210px;background-size:cover;background-position:center}
+.cat-txt{padding:22px}
+.cat-txt h2{margin-bottom:8px}
+.cat-txt .btn{margin-top:14px}
+@media(min-width:640px){.cat-body{grid-template-columns:2fr 3fr}}
+.info.one{grid-template-columns:1fr}
 .info{display:grid;gap:14px;margin-top:22px}
 @media(min-width:640px){.info{grid-template-columns:1fr 1fr}}
 .box{background:#f6f6f6;border:1px solid var(--line);border-radius:6px;padding:20px}
@@ -82,11 +92,6 @@ p+p{margin-top:12px}
 .chips li{list-style:none;background:#f6f6f6;border:1px solid var(--line);border-radius:999px;padding:7px 15px}
 .btn{display:inline-block;background:var(--wine);color:#fff;text-decoration:none;font-family:var(--head);font-weight:700;font-size:1.2rem;padding:12px 22px;border-radius:4px;margin:6px 8px 0 0}
 .btn.alt{background:var(--brass);color:#fff}
-.diff{display:grid;margin-top:26px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#f6f6f6}
-.diff-img{min-height:210px;background-size:cover;background-position:center}
-.diff-txt{padding:22px;border-top:5px solid var(--brass)}
-.diff-txt h2{margin-bottom:8px}
-@media(min-width:640px){.diff{grid-template-columns:2fr 3fr}.diff-txt{border-top:0;border-left:5px solid var(--brass);display:flex;flex-direction:column;justify-content:center}}
 #newsSec{margin-top:34px}
 .news{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .ncard{background:#f6f6f6;border:1px solid var(--line);border-top:4px solid var(--brass);border-radius:6px;overflow:hidden}
@@ -120,19 +125,17 @@ footer strong{color:var(--brass)}
     <div class="wrap">
       <h2 id="welcomeTitle"></h2>
       <p id="welcomeText"></p>
-      <div class="tiles" style="margin-top:22px" id="tiles"></div>
-      <div class="diff" id="diff">
-        <div class="diff-img" id="diffImg" role="img"></div>
-        <div class="diff-txt"><h2 id="diffTitle"></h2><p id="diffText"></p></div>
-      </div>
-      <div class="info">
+      <div class="cats" style="margin-top:22px" id="tiles"></div>
+      <div class="info one">
         <div class="box"><h3>Hours</h3><table class="hours" id="hoursHome"></table></div>
-        <div class="box"><h3>Find us</h3><p id="addrHome"></p><a class="btn alt" id="dirHome" target="_blank" rel="noopener">Get directions</a></div>
       </div>
       <section id="newsSec">
         <h2 id="newsTitle">What's new</h2>
         <div class="news" id="news"></div>
       </section>
+      <div class="info one">
+        <div class="box"><h3>Find us</h3><p id="addrHome"></p><a class="btn alt" id="dirHome" target="_blank" rel="noopener">Get directions</a></div>
+      </div>
     </div>
   </section>
 
@@ -202,12 +205,16 @@ const WELCOME = {
   text: "Stop in for a wide selection of spirits, wine and beer, plus friendly advice when you want it."
 };
 
-/* ---- WHAT MAKES US DIFFERENT (home page, under Spirits / Wine / Beer) ----
-   Change the photo file name, the heading and the description.            */
+/* ---- WHAT MAKES EACH CATEGORY DIFFERENT (home page dropdowns) ----
+   Tapping Spirits, Wine or Beer on the home page opens its section.
+   Change each photo file name, heading and description.                  */
 const DIFFERENT = {
-  img: "images/different.jpg",
-  title: "What makes us different",
-  text: "Write a few sentences here about what sets your store apart: your selection, your service, your prices, or your story."
+  spirits: { img: "images/spirits.jpg", title: "What sets our spirits apart",
+             text: "Write a few sentences about what makes your spirits selection different: rare bottles, local distilleries, knowledgeable staff, fair prices." },
+  wine:    { img: "images/wine.jpg",    title: "What sets our wine apart",
+             text: "Write a few sentences about what makes your wine selection different: hand-picked bottles, small producers, help pairing with a meal." },
+  beer:    { img: "images/beer.jpg",    title: "What sets our beer apart",
+             text: "Write a few sentences about what makes your beer selection different: cold doors, local craft brews, a rotating seasonal lineup." }
 };
 
 /* ---- WHAT'S NEW (home page, below the hours) ----
@@ -271,17 +278,14 @@ $("logo").innerHTML = STORE.name + "<small>" + STORE.tagline + "</small>";
 $("callBtn").href = tel; $("callBtn").setAttribute("aria-label", "Call " + STORE.phone);
 $("nav").innerHTML = NAV.map(([k,l]) => `<a href="#${k}" data-p="${k}">${l}</a>`).join("");
 $("welcomeTitle").textContent = WELCOME.title; $("welcomeText").textContent = WELCOME.text;
-$("tiles").innerHTML = ["spirits","wine","beer"].map(k =>
-  `<a class="tile" href="#${k}"><h3>${CATALOG[k].title}</h3><span>Browse ${CATALOG[k].title.toLowerCase()}</span></a>`).join("");
+const pic = f => `background-image:url('${f}'),linear-gradient(135deg,#2b2b2b,#000)`;
+$("tiles").innerHTML = ["spirits","wine","beer"].map(k => { const d = DIFFERENT[k]; return `<details class="cat" name="cats"><summary><div><h3>${CATALOG[k].title}</h3><span>What makes our ${k} different</span></div></summary><div class="cat-body"><div class="cat-img" style="${pic(d.img)}" role="img" aria-label="${d.title}"></div><div class="cat-txt"><h2>${d.title}</h2><p>${d.text}</p><a class="btn" href="#${k}">Browse ${k}</a></div></div></details>`; }).join("");
 const hoursHtml = STORE.hours.map(([d,t]) => `<tr><td>${d}</td><td>${t}</td></tr>`).join("");
 $("hoursHome").innerHTML = hoursHtml; $("hoursContact").innerHTML = hoursHtml;
 $("addrHome").textContent = STORE.address; $("cAddr").textContent = STORE.address;
 $("dirHome").href = maps; $("cDir").href = maps;
 $("cCall").href = tel; $("cText").href = sms; $("cMail").href = "mailto:" + STORE.email;
 $("cMap").src = "https://www.google.com/maps?q=" + encodeURIComponent(STORE.address) + "&output=embed";
-const pic = f => `background-image:url('${f}'),linear-gradient(135deg,#2b2b2b,#000)`;
-$("diffImg").style.cssText = pic(DIFFERENT.img); $("diffImg").setAttribute("aria-label", DIFFERENT.title);
-$("diffTitle").textContent = DIFFERENT.title; $("diffText").textContent = DIFFERENT.text;
 $("news").innerHTML = NEWS.map(n => `<article class="ncard"><div class="nimg" style="${pic(n.img)}" role="img" aria-label="${n.title}"></div><div class="nt"><h3>${n.title}</h3><p>${n.text}</p></div></article>`).join("");
 $("newsSec").hidden = NEWS.length === 0;
 $("aboutLead").textContent = ABOUT.lead;
