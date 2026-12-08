@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Main Street Liquor</title>
+<meta name="description" content="Local liquor store: spirits, wine and beer. Call or stop in.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap');
+:root{
+  --night:#000; --wine:#000; --brass:#e11d2a; --brass-dark:#b3121e;
+  --paper:#fff; --ink:#111; --muted:#666; --line:#ddd;
+  --head:'Barlow Condensed','Arial Narrow',Impact,sans-serif;
+  --body:'Source Sans 3',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.55;font-size:17px;padding-top:64px}
+a{color:inherit}
+h1,h2,h3{font-family:var(--head);line-height:1.05;letter-spacing:.01em}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+
+/* ---------- Header: logo | Call Now | Menu ---------- */
+header{position:fixed;inset:0 0 auto 0;height:64px;background:var(--night);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 14px;z-index:50;gap:10px}
+.logo{font-family:var(--head);font-weight:700;font-size:1.45rem;text-decoration:none;line-height:1;color:#fff;margin-right:auto}
+.logo small{display:block;font-size:.72rem;font-weight:600;color:var(--brass);letter-spacing:.14em;margin-top:3px}
+.call-btn{background:var(--brass);color:#fff;font-family:var(--head);font-weight:700;font-size:1.15rem;text-decoration:none;padding:9px 16px;border-radius:4px;white-space:nowrap}
+.call-btn:hover{background:var(--brass-dark)}
+.menu-btn{background:none;border:1.5px solid #ffffff55;color:#fff;font-family:var(--head);font-size:1.1rem;font-weight:600;padding:8px 14px;border-radius:4px;cursor:pointer}
+nav{display:none}
+nav.open{display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:var(--night);padding:6px 14px 18px;border-top:1px solid #ffffff22;z-index:49}
+nav a{color:#fff;text-decoration:none;font-family:var(--head);font-size:1.5rem;font-weight:600;padding:12px 4px;border-bottom:1px solid #ffffff1a}
+nav a.active{color:var(--brass)}
+@media(min-width:860px){
+  .menu-btn{display:none}
+  nav{display:flex;flex-direction:row;position:static;padding:0;border:0;background:none;gap:4px;order:2}
+  nav a{font-size:1.15rem;padding:8px 12px;border:0}
+  nav a:hover{color:var(--brass)}
+  .logo{margin-right:0}
+  header{justify-content:flex-start;gap:24px;padding:0 28px}
+  .call-btn{order:3;margin-left:auto}
+}
+
+/* ---------- Layout ---------- */
+.page{display:none}.page.show{display:block}
+.wrap{max-width:1000px;margin:0 auto;padding:36px 18px}
+.page-head{background:#000;color:#fff;padding:40px 18px 34px;border-bottom:6px solid var(--brass)}
+.page-head h1{font-size:clamp(2.4rem,9vw,3.6rem);max-width:1000px;margin:0 auto}
+.page-head p{max-width:1000px;margin:8px auto 0;color:#ccc}
+h2{font-size:2rem;margin-bottom:10px}
+p+p{margin-top:12px}
+
+/* ---------- Slideshow ---------- */
+.slider{position:relative;overflow:hidden;background:var(--night);height:min(62vh,460px);touch-action:pan-y}
+.track{display:flex;height:100%;transition:transform .6s ease}
+.slide{flex:0 0 100%;position:relative;display:flex;align-items:flex-end;color:#fff;background-size:cover;background-position:center}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#000000cc 5%,#00000000 65%)}
+.slide .cap{position:relative;z-index:2;padding:0 20px 44px;max-width:640px}
+.slide h2{font-size:clamp(2rem,8vw,3.4rem);margin-bottom:4px}
+.dots{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:3}
+.dots button{width:11px;height:11px;border-radius:50%;border:0;background:#ffffff77;cursor:pointer;padding:0}
+.dots button.on{background:var(--brass)}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;background:#00000066;color:#fff;border:0;width:42px;height:42px;border-radius:50%;font-size:1.4rem;cursor:pointer}
+.arrow.prev{left:10px}.arrow.next{right:10px}
+
+/* ---------- Content blocks ---------- */
+.tiles{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:640px){.tiles{grid-template-columns:repeat(3,1fr)}}
+.tile{display:block;text-decoration:none;background:var(--night);color:#fff;padding:26px 20px;border-radius:6px;border-left:6px solid var(--brass)}
+.tile h3{font-size:1.9rem}
+.tile span{color:#cfc9d1;font-size:.95rem}
+.info{display:grid;gap:14px;margin-top:22px}
+@media(min-width:640px){.info{grid-template-columns:1fr 1fr}}
+.box{background:#f6f6f6;border:1px solid var(--line);border-radius:6px;padding:20px}
+.box h3{font-size:1.5rem;color:var(--wine);margin-bottom:6px}
+.hours{width:100%;border-collapse:collapse}
+.hours td{padding:5px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right}
+.group{margin-top:26px}
+.group h2{border-bottom:3px solid var(--brass);padding-bottom:6px;display:inline-block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips li{list-style:none;background:#f6f6f6;border:1px solid var(--line);border-radius:999px;padding:7px 15px}
+.btn{display:inline-block;background:var(--wine);color:#fff;text-decoration:none;font-family:var(--head);font-weight:700;font-size:1.2rem;padding:12px 22px;border-radius:4px;margin:6px 8px 0 0}
+.btn.alt{background:var(--brass);color:#fff}
+footer{background:var(--night);color:#cfc9d1;text-align:center;padding:26px 18px;font-size:.92rem}
+footer strong{color:var(--brass)}
+@media(prefers-reduced-motion:reduce){.track{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#home" id="logo"></a>
+  <a class="call-btn" id="callBtn" href="#">Call Now</a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"></nav>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section class="page" id="page-home">
+    <div class="slider" id="slider" aria-roledescription="carousel" aria-label="Featured">
+      <div class="track" id="track"></div>
+      <button class="arrow prev" id="prev" aria-label="Previous slide">&#8249;</button>
+      <button class="arrow next" id="next" aria-label="Next slide">&#8250;</button>
+      <div class="dots" id="dots"></div>
+    </div>
+    <div class="wrap">
+      <h2 id="welcomeTitle"></h2>
+      <p id="welcomeText"></p>
+      <div class="tiles" style="margin-top:22px" id="tiles"></div>
+      <div class="info">
+        <div class="box"><h3>Hours</h3><table class="hours" id="hoursHome"></table></div>
+        <div class="box"><h3>Find us</h3><p id="addrHome"></p><a class="btn alt" id="dirHome" target="_blank" rel="noopener">Get directions</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORY PAGES (spirits / wine / beer) filled by script -->
+  <section class="page" id="page-spirits"></section>
+  <section class="page" id="page-wine"></section>
+  <section class="page" id="page-beer"></section>
+
+  <!-- ABOUT -->
+  <section class="page" id="page-about">
+    <div class="page-head"><h1>About us</h1><p id="aboutLead"></p></div>
+    <div class="wrap" id="aboutBody"></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="page" id="page-contact">
+    <div class="page-head"><h1>Contact</h1><p>Call, text or stop by. We're happy to help you find the right bottle.</p></div>
+    <div class="wrap">
+      <a class="btn alt" id="cCall">Call us</a><a class="btn" id="cText">Text us</a><a class="btn" id="cMail">Email us</a>
+      <div class="info">
+        <div class="box"><h3>Address</h3><p id="cAddr"></p><a class="btn alt" id="cDir" target="_blank" rel="noopener">Get directions</a></div>
+        <div class="box"><h3>Hours</h3><table class="hours" id="hoursContact"></table></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Must be 21 or older to purchase.</strong> Please drink responsibly.</p>
+  <p id="foot"></p>
+</footer>
+
+<script>
+/* =====================================================================
+   EDIT THIS SECTION ONLY. Everything on the site is filled in from here.
+   ===================================================================== */
+
+const STORE = {
+  name: "Main Street Liquor",
+  tagline: "Spirits · Wine · Beer",
+  phone: "307-555-0123",            // used by every Call Now / Call us button
+  email: "hello@example.com",
+  address: "123 Main Street, Cheyenne, WY 82001",
+  hours: [
+    ["Mon – Thu", "10 am – 9 pm"],
+    ["Fri – Sat", "10 am – 10 pm"],
+    ["Sunday",    "12 pm – 6 pm"]
+  ]
+};
+
+/* ---- SLIDESHOW: to swap pictures, change the "img" file names. ----
+   1. Make a folder named "images" next to this index.html file.
+   2. Drop your photos in it (wide photos around 1600 x 900 work best).
+   3. Put each photo's file name below. Add or delete lines to add or remove slides.
+   If a picture can't be found, a plain background shows instead.      */
+const SLIDES = [
+  { img: "images/slide1.jpg", title: "Fresh arrivals",       text: "New spirits and small-batch bottles on the shelves." },
+  { img: "images/slide2.jpg", title: "Wine for any table",   text: "Reds, whites and bubbles at every price." },
+  { img: "images/slide3.jpg", title: "Cold beer, ready now", text: "Local craft favorites and everyday six-packs." }
+];
+const SLIDE_SECONDS = 5;   // time before the next slide shows
+
+/* ---- HOME PAGE WELCOME ---- */
+const WELCOME = {
+  title: "Your neighborhood bottle shop",
+  text: "Stop in for a wide selection of spirits, wine and beer, plus friendly advice when you want it."
+};
+
+/* ---- PRODUCT PAGES: edit the lists to match what you carry. ---- */
+const CATALOG = {
+  spirits: { title: "Spirits", intro: "Whiskey, vodka, tequila and more. Ask us about anything you don't see listed.",
+    groups: [
+      { name: "Whiskey",  items: ["Bourbon", "Rye", "Scotch", "Irish", "Canadian", "Flavored whiskey"] },
+      { name: "Vodka & Gin", items: ["Vodka", "Flavored vodka", "London dry gin", "Craft gin"] },
+      { name: "Tequila & Mezcal", items: ["Blanco", "Reposado", "Añejo", "Mezcal"] },
+      { name: "Rum & Brandy", items: ["White rum", "Dark rum", "Spiced rum", "Cognac", "Brandy"] },
+      { name: "Liqueurs & Mixers", items: ["Cream liqueurs", "Bitters", "Vermouth", "Cocktail mixers"] }
+    ] },
+  wine: { title: "Wine", intro: "Everyday bottles and special-occasion picks. Our staff can match a wine to your meal.",
+    groups: [
+      { name: "Red",  items: ["Cabernet Sauvignon", "Merlot", "Pinot Noir", "Malbec", "Red blends"] },
+      { name: "White", items: ["Chardonnay", "Sauvignon Blanc", "Pinot Grigio", "Riesling", "Moscato"] },
+      { name: "Rosé & Sparkling", items: ["Rosé", "Champagne", "Prosecco", "Cava"] },
+      { name: "Boxed & Large Format", items: ["3 L boxes", "1.5 L bottles"] }
+    ] },
+  beer: { title: "Beer", intro: "Cold beer by the can, bottle, six-pack or case.",
+    groups: [
+      { name: "Domestic", items: ["Light lagers", "Lagers", "Ales"] },
+      { name: "Imports", items: ["Mexican lagers", "European pilsners", "Stouts"] },
+      { name: "Craft & Local", items: ["IPAs", "Pale ales", "Seasonal brews", "Local favorites"] },
+      { name: "Other", items: ["Hard seltzer", "Cider", "Non-alcoholic beer"] }
+    ] }
+};
+
+/* ---- ABOUT US: each line is a paragraph. ---- */
+const ABOUT = {
+  lead: "A local shop with a friendly counter.",
+  paragraphs: [
+    "Main Street Liquor is a locally owned store serving our neighbors with a carefully chosen selection of spirits, wine and beer.",
+    "We stock the familiar favorites and keep room for new and local finds. If you're not sure what to buy for a party, a gift or dinner, ask us. We'll help you pick something you'll enjoy.",
+    "Thank you for shopping local."
+  ]
+};
+
+/* =====================================================================
+   Site code below. You shouldn't need to change anything past this line.
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const tel = "tel:" + STORE.phone.replace(/[^\d+]/g, "");
+const sms = "sms:" + STORE.phone.replace(/[^\d+]/g, "");
+const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(STORE.address);
+const NAV = [["home","Home"],["spirits","Spirits"],["wine","Wine"],["beer","Beer"],["about","About us"],["contact","Contact"]];
+
+document.title = STORE.name;
+$("logo").innerHTML = STORE.name + "<small>" + STORE.tagline + "</small>";
+$("callBtn").href = tel; $("callBtn").setAttribute("aria-label", "Call " + STORE.phone);
+$("nav").innerHTML = NAV.map(([k,l]) => `<a href="#${k}" data-p="${k}">${l}</a>`).join("");
+$("welcomeTitle").textContent = WELCOME.title; $("welcomeText").textContent = WELCOME.text;
+$("tiles").innerHTML = ["spirits","wine","beer"].map(k =>
+  `<a class="tile" href="#${k}"><h3>${CATALOG[k].title}</h3><span>Browse ${CATALOG[k].title.toLowerCase()}</span></a>`).join("");
+const hoursHtml = STORE.hours.map(([d,t]) => `<tr><td>${d}</td><td>${t}</td></tr>`).join("");
+$("hoursHome").innerHTML = hoursHtml; $("hoursContact").innerHTML = hoursHtml;
+$("addrHome").textContent = STORE.address; $("cAddr").textContent = STORE.address;
+$("dirHome").href = maps; $("cDir").href = maps;
+$("cCall").href = tel; $("cText").href = sms; $("cMail").href = "mailto:" + STORE.email;
+$("aboutLead").textContent = ABOUT.lead;
+$("aboutBody").innerHTML = ABOUT.paragraphs.map(p => `<p></p>`).join("");
+[...$("aboutBody").children].forEach((el,i) => el.textContent = ABOUT.paragraphs[i]);
+$("foot").textContent = "© " + new Date().getFullYear() + " " + STORE.name + " · " + STORE.address + " · " + STORE.phone;
+
+Object.entries(CATALOG).forEach(([k,c]) => {
+  $("page-" + k).innerHTML =
+    `<div class="page-head"><h1>${c.title}</h1><p>${c.intro}</p></div><div class="wrap">` +
+    c.groups.map(g => `<div class="group"><h2>${g.name}</h2><ul class="chips">${g.items.map(i => `<li>${i}</li>`).join("")}</ul></div>`).join("") +
+    `<p style="margin-top:30px">Looking for something specific? <a href="${tel}"><strong>Call us</strong></a> and we'll check the shelf.</p></div>`;
+});
+
+/* ---- Slideshow ---- */
+let cur = 0, timer;
+$("track").innerHTML = SLIDES.map(s =>
+  `<div class="slide" style="background-image:url('${s.img}'),linear-gradient(135deg,#2b2b2b,#000)"><div class="cap"><h2>${s.title}</h2><p>${s.text}</p></div></div>`).join("");
+$("dots").innerHTML = SLIDES.map((_, i) => `<button aria-label="Show slide ${i+1}" data-i="${i}"></button>`).join("");
+function show(i) {
+  cur = (i + SLIDES.length) % SLIDES.length;
+  $("track").style.transform = `translateX(-${cur * 100}%)`;
+  [...$("dots").children].forEach((d, n) => d.classList.toggle("on", n === cur));
+}
+function restart() { clearInterval(timer); if (SLIDES.length > 1) timer = setInterval(() => show(cur + 1), SLIDE_SECONDS * 1000); }
+$("prev").onclick = () => { show(cur - 1); restart(); };
+$("next").onclick = () => { show(cur + 1); restart(); };
+$("dots").onclick = e => { if (e.target.dataset.i) { show(+e.target.dataset.i); restart(); } };
+let x0 = null;
+$("slider").addEventListener("touchstart", e => x0 = e.touches[0].clientX, { passive: true });
+$("slider").addEventListener("touchend", e => {
+  if (x0 === null) return;
+  const dx = e.changedTouches[0].clientX - x0;
+  if (Math.abs(dx) > 40) { show(cur + (dx < 0 ? 1 : -1)); restart(); }
+  x0 = null;
+});
+if (SLIDES.length < 2) { $("prev").hidden = $("next").hidden = true; }
+show(0); restart();
+
+/* ---- Page switching (works with browser back button) ---- */
+function route() {
+  const key = (location.hash || "#home").slice(1);
+  const page = NAV.some(n => n[0] === key) ? key : "home";
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("show", p.id === "page-" + page));
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("active", a.dataset.p === page));
+  $("nav").classList.remove("open"); $("menuBtn").setAttribute("aria-expanded", "false");
+  window.scrollTo(0, 0);
+}
+$("menuBtn").onclick = () => {
+  const open = $("nav").classList.toggle("open");
+  $("menuBtn").setAttribute("aria-expanded", open);
+};
+addEventListener("hashchange", route); route();
+</script>
+</body>
+</html>
