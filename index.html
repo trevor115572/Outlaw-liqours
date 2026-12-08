@@ -22,7 +22,8 @@ h1,h2,h3{font-family:var(--head);line-height:1.05;letter-spacing:.01em}
 
 /* ---------- Header: logo | Call Now | Menu ---------- */
 header{position:fixed;inset:0 0 auto 0;height:64px;background:var(--night);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 14px;z-index:50;gap:10px}
-.logo{font-family:var(--head);font-weight:700;font-size:1.45rem;text-decoration:none;line-height:1;color:#fff;margin-right:auto}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:700;font-size:1.45rem;text-decoration:none;line-height:1;color:#fff;margin-right:auto;min-width:0}
+.logo-img{height:42px;width:auto;max-width:60px;object-fit:contain;flex:none}
 .logo small{display:block;font-size:.72rem;font-weight:600;color:var(--brass);letter-spacing:.14em;margin-top:3px}
 .call-btn{background:var(--brass);color:#fff;font-family:var(--head);font-weight:700;font-size:1.15rem;text-decoration:none;padding:9px 16px;border-radius:4px;white-space:nowrap}
 .call-btn:hover{background:var(--brass-dark)}
@@ -31,6 +32,14 @@ nav{display:none}
 nav.open{display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:var(--night);padding:6px 14px 18px;border-top:1px solid #ffffff22;z-index:49}
 nav a{color:#fff;text-decoration:none;font-family:var(--head);font-size:1.5rem;font-weight:600;padding:12px 4px;border-bottom:1px solid #ffffff1a}
 nav a.active{color:var(--brass)}
+@media(max-width:420px){
+  header{gap:6px;padding:0 10px}
+  .logo{font-size:1.2rem;gap:7px}
+  .logo small{display:none}
+  .logo-img{height:36px;max-width:48px}
+  .call-btn{padding:8px 11px;font-size:1.05rem}
+  .menu-btn{padding:8px 10px;font-size:1rem}
+}
 @media(min-width:860px){
   .menu-btn{display:none}
   nav{display:flex;flex-direction:row;position:static;padding:0;border:0;background:none;gap:4px;order:2}
@@ -176,6 +185,7 @@ footer strong{color:var(--brass)}
 
 const STORE = {
   name: "Outlaw Liqours",
+  logo: "images/logo.png",           // shows just left of the store name; delete this line for no logo
   tagline: "Spirits · Wine · Beer",
   phone: "307-123-4567",            // used by every Call Now / Call us button
   email: "hello@example.com",
@@ -274,7 +284,7 @@ const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURICompo
 const NAV = [["home","Home"],["spirits","Spirits"],["wine","Wine"],["beer","Beer"],["about","About us"],["contact","Contact"]];
 
 document.title = STORE.name;
-$("logo").innerHTML = STORE.name + "<small>" + STORE.tagline + "</small>";
+$("logo").innerHTML = (STORE.logo ? `<img class="logo-img" src="${STORE.logo}" alt="" onerror="this.remove()">` : "") + `<span>${STORE.name}<small>${STORE.tagline}</small></span>`;
 $("callBtn").href = tel; $("callBtn").setAttribute("aria-label", "Call " + STORE.phone);
 $("nav").innerHTML = NAV.map(([k,l]) => `<a href="#${k}" data-p="${k}">${l}</a>`).join("");
 $("welcomeTitle").textContent = WELCOME.title; $("welcomeText").textContent = WELCOME.text;
